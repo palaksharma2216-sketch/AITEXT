@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palak Sharma | AI Text Generation Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-name">Palak Sharma</span>
+        <span class="brand-sub">AI Text Generation Studio</span>
+      </div>
+      <span class="mode-badge" id="modeBadge">Checking...</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-icon">✨</div>
+      <h1>Create Text with AI</h1>
+      <p>Write a prompt, choose an output type, and generate summaries, ideas, descriptions, blogs or emails.</p>
+    </section>
+
+    <div class="workspace">
+
+      <!-- ================= INPUT PANEL ================= -->
+      <section class="card input-card">
+        <div class="card-header">
+          <h2>Your Prompt</h2>
+          <span class="counter" id="charCounter">0 / 4000</span>
+        </div>
+
+        <textarea
+          id="promptInput"
+          class="prompt-box"
+          placeholder="Paste an article, describe a product, or ask for an idea..."
+          maxlength="4000"
+        ></textarea>
+
+        <div class="field">
+          <label for="outputType">Output Type</label>
+          <div class="type-grid" id="typeGrid">
+            <!-- Filled in by script.js from /api/status -->
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary btn-generate" id="generateBtn">
+            <span class="btn-text">✨ Generate</span>
+            <span class="spinner" hidden></span>
+          </button>
+          <button class="btn btn-ghost" id="clearBtn">Clear</button>
+        </div>
+
+        <div class="message" id="message" hidden></div>
+      </section>
+
+      <!-- ================= RESULT PANEL ================= -->
+      <section class="card result-card">
+        <div class="card-header">
+          <h2>Generated Output</h2>
+          <button class="btn btn-small btn-copy" id="copyBtn" disabled>Copy</button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+          <div class="placeholder" id="placeholder">
+            <div class="placeholder-icon">🪄</div>
+            <p>Your generated text will appear here.</p>
+          </div>
+
+          <div class="loading" id="loading" hidden>
+            <div class="loader"></div>
+            <p>Generating your text...</p>
+          </div>
+
+          <pre class="output-text" id="outputText" hidden></pre>
+        </div>
+
+        <p class="result-meta" id="resultMeta"></p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>Developed by <span class="gold">Palak Sharma</span></p>
+    <p class="muted">AI Text Generation Studio · Express.js · Gemini / OpenAI · fetch API</p>
+  </footer>
+
+  <div class="toast-container" id="toasts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
